@@ -1,0 +1,45 @@
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: #f0f0f0;
+}
+.login-buttons {
+  display: flex;
+  gap: 20px;
+}
+.login-btn {
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  color: #fff;
+  background-color: #007bff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.login-btn:hover {
+    background-color: #0056b3;
+}
+.login-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.5);
+}
+.login-btn:active {
+    background-color: #004085;
+}
+.login-btn:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+.login-btn:disabled:hover {
+    background-color: #6c757d;
+}
+.login-btn:disabled:focus {
+    box-shadow: none;
+}
+.login-btn:disabled:active {
+    background-color: #6c757d;
+}

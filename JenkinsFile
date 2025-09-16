@@ -1,0 +1,99 @@
+pipeline {
+    agent any
+
+    tools {
+        nodejs "NodeJS"   // Example: for building Angular/Node apps
+    }
+
+    environment {
+        APP_NAME = "my-app"
+        DEPLOY_ENV = "dev"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo "Checking out source code..."
+                git branch: 'main', url: 'https://github.com/your-org/your-repo.git'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                echo "Installing dependencies..."
+                sh 'npm install'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo "Building the application..."
+                sh 'npm run build -- --prod'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo "Running unit tests..."
+                sh 'npm test'
+            }
+        }
+
+        stage('Package') {
+            steps {
+                echo "Packaging artifacts..."
+                archiveArtifacts artifacts: 'dist/**/*', followSymlinks: false
+            }
+        }
+
+        stage('Static Code Analysis') {
+            steps {
+                echo "Running code quality checks..."
+                // Example: SonarQube integration
+                // withSonarQubeEnv('SonarQube') {
+                //     sh 'sonar-scanner'
+                // }
+            }
+        }
+
+        stage('Security Scan') {
+            steps {
+                echo "Running security scans..."
+                // Example: Trivy or OWASP dependency check
+                // sh 'trivy fs .'
+            }
+        }
+
+        stage('Deploy') {
+            when {
+                branch 'main'
+            }
+            steps {
+                echo "Deploying ${APP_NAME} to ${DEPLOY_ENV} environment..."
+                // Example: copy files to server, k8s apply, helm upgrade, etc.
+                // sh 'scp -r dist/ user@server:/var/www/html'
+            }
+        }
+
+        stage('Post-Deployment Test') {
+            steps {
+                echo "Running post-deployment smoke tests..."
+                // Example: curl health check endpoint
+                // sh 'curl -f http://myapp.dev/health || exit 1'
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Cleaning up workspace...'
+            cleanWs()
+        }
+        success {
+            echo 'Pipeline completed successfully ✅'
+        }
+        failure {
+            echo 'Pipeline failed ❌'
+        }
+    }
+}
